@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 14px;
+      font-family: Arial, sans-serif;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #0d6efd;
+      color: white;
+    }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #status { font-size: 13px; margin-top: 12px; overflow-wrap: anywhere; }
+    .erro { color: #dc2626; }
+    .sucesso { color: #15803d; }
+    #carregando {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #555;
+    }
+    .bolinha {
+      width: 18px;
+      height: 18px;
+      border: 3px solid #ddd;
+      border-top-color: #0d6efd;
+      border-radius: 50%;
+      animation: girar 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <h3>Busca de clientes</h3>
+  <input
+    id="identificador"
+    type="text"
+    placeholder="CPF/CNPJ, e-mail, domínio ou link do boleto"
+    autocomplete="off"
+  >
+  <button id="buscar">Pesquisar cliente</button>
+  <div id="carregando">
+    <div class="bolinha"></div>
+    <span id="textoCarregando">Identificando e buscando cliente...</span>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+  <script src="popup.js"></script>
+</body>
+</html>
